@@ -1,0 +1,44 @@
+const express = require("express");
+
+const app = express();
+app.use(express.json());
+
+const PORT = process.env.PORT || 3005;
+
+const orders = [];
+
+app.get("/health", (req, res) => {
+  res.json({ status: "UP", service: "order-service" });
+});
+
+app.get("/orders", (req, res) => {
+  res.json(orders);
+});
+
+app.get("/orders/:id", (req, res) => {
+  const order = orders.find((o) => o.id === Number(req.params.id));
+  if (!order) {
+    return res.status(404).json({ error: "order not found" });
+  }
+  res.json(order);
+});
+
+app.post("/orders", (req, res) => {
+  const { userId, items } = req.body;
+  if (!userId || !Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ error: "userId and items required" });
+  }
+  const order = {
+    id: orders.length + 1,
+    userId,
+    items,
+    status: "CREATED",
+    createdAt: new Date().toISOString(),
+  };
+  orders.push(order);
+  res.status(201).json(order);
+});
+
+app.listen(PORT, () => {
+  console.log(`order-service listening on port ${PORT}`);
+});
