@@ -1,0 +1,45 @@
+const express = require("express");
+
+const app = express();
+app.use(express.json());
+
+const PORT = process.env.PORT || 3006;
+
+const payments = [];
+
+app.get("/health", (req, res) => {
+  res.json({ status: "UP", service: "payment-service" });
+});
+
+app.get("/payments", (req, res) => {
+  res.json(payments);
+});
+
+app.get("/payments/:id", (req, res) => {
+  const payment = payments.find((p) => p.id === Number(req.params.id));
+  if (!payment) {
+    return res.status(404).json({ error: "payment not found" });
+  }
+  res.json(payment);
+});
+
+app.post("/payments", (req, res) => {
+  const { orderId, amount, method } = req.body;
+  if (!orderId || !amount) {
+    return res.status(400).json({ error: "orderId and amount required" });
+  }
+  const payment = {
+    id: payments.length + 1,
+    orderId,
+    amount,
+    method: method || "card",
+    status: "PAID",
+    createdAt: new Date().toISOString(),
+  };
+  payments.push(payment);
+  res.status(201).json(payment);
+});
+
+app.listen(PORT, () => {
+  console.log(`payment-service listening on port ${PORT}`);
+});
