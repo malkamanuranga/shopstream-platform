@@ -33,3 +33,17 @@ services:
       - "3005:3005"
     environment:
       - PORT=3005
+
+  payment-service:
+    build: ./services/payment-service
+    ports:
+      - "3006:3006"
+    environment:
+      - PORT=3006
+
+  inventory-service:
+    build: ./services/inventory-service
+    ports:
+      - "3007:3007"
+    environment:
+      - PORT=3007
