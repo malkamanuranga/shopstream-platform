@@ -20,7 +20,9 @@ pipeline {
                         'user-service',
                         'product-service',
                         'cart-service',
-                        'order-service'
+                        'order-service',
+                        'payment-service',
+                        'inventory-service'
                     ]
                     services.each { svc ->
                         sh "docker build -t ${REGISTRY}/${svc}:${env.BUILD_NUMBER} ./services/${svc}"
