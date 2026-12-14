@@ -1,0 +1,43 @@
+const express = require("express");
+
+const app = express();
+app.use(express.json());
+
+const PORT = process.env.PORT || 3009;
+
+const events = [];
+
+app.get("/health", (req, res) => {
+  res.json({ status: "UP", service: "analytics-service" });
+});
+
+app.post("/events", (req, res) => {
+  const { type, userId } = req.body;
+  if (!type) {
+    return res.status(400).json({ error: "type required" });
+  }
+  const event = {
+    id: events.length + 1,
+    type,
+    userId: userId || null,
+    createdAt: new Date().toISOString(),
+  };
+  events.push(event);
+  res.status(201).json(event);
+});
+
+app.get("/events", (req, res) => {
+  res.json(events);
+});
+
+app.get("/stats", (req, res) => {
+  const byType = {};
+  events.forEach((e) => {
+    byType[e.type] = (byType[e.type] || 0) + 1;
+  });
+  res.json({ totalEvents: events.length, byType });
+});
+
+app.listen(PORT, () => {
+  console.log(`analytics-service listening on port ${PORT}`);
+});
