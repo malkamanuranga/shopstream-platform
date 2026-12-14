@@ -16,13 +16,16 @@ pipeline {
             steps {
                 script {
                     def services = [
+                        'api-gateway',
                         'auth-service',
                         'user-service',
                         'product-service',
                         'cart-service',
                         'order-service',
                         'payment-service',
-                        'inventory-service'
+                        'inventory-service',
+                        'notification-service',
+                        'analytics-service'
                     ]
                     services.each { svc ->
                         sh "docker build -t ${REGISTRY}/${svc}:${env.BUILD_NUMBER} ./services/${svc}"
