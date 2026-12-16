@@ -11,6 +11,23 @@ const products = [
   { id: 3, name: "USB-C Hub", price: 35, stock: 78 },
 ];
 
+const client = require("prom-client");
+client.collectDefaultMetrics();
+const httpRequests = new client.Counter({
+  name: "http_requests_total",
+  help: "Total HTTP requests",
+  labelNames: ["method", "status"],
+});
+app.use((req, res, next) => {
+  res.on("finish", () => {
+    httpRequests.inc({ method: req.method, status: res.statusCode });
+  });
+  next();
+});
+app.get("/metrics", async (req, res) => {
+  res.set("Content-Type", client.register.contentType);
+  res.end(await client.register.metrics());
+});
 app.get("/health", (req, res) => {
   res.json({ status: "UP", service: "product-service" });
 });
