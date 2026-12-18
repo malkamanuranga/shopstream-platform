@@ -26,3 +26,21 @@ variable "services" {
     "analytics-service"
   ]
 }
+
+variable "cluster_name" {
+  description = "Name of the EKS cluster"
+  type        = string
+  default     = "shopstream-eks"
+}
+
+variable "kubernetes_version" {
+  description = "Kubernetes version for EKS (check the AWS supported versions before apply)"
+  type        = string
+  default     = "1.31"
+}
+
+variable "node_instance_type" {
+  description = "EC2 instance type for worker nodes"
+  type        = string
+  default     = "t3.small"
+}
