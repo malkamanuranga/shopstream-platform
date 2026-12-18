@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    triggers {
+        githubPush()
+    }
+
     environment {
         REGISTRY = 'malkamanuranga'
     }
@@ -73,3 +77,4 @@ pipeline {
         }
     }
 }
+
