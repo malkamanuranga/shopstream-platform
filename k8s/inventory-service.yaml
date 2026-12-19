@@ -4,7 +4,7 @@ metadata:
   name: inventory-service
   namespace: shopstream
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: inventory-service
@@ -54,3 +54,4 @@ spec:
   ports:
     - port: 3007
       targetPort: 3007
+

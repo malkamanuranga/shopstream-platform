@@ -4,7 +4,7 @@ metadata:
   name: product-service
   namespace: shopstream
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: product-service
@@ -54,3 +54,4 @@ spec:
   ports:
     - port: 3003
       targetPort: 3003
+

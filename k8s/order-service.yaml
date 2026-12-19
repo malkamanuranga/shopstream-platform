@@ -4,7 +4,7 @@ metadata:
   name: order-service
   namespace: shopstream
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: order-service
@@ -54,3 +54,4 @@ spec:
   ports:
     - port: 3005
       targetPort: 3005
+

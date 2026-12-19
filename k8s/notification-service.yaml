@@ -4,7 +4,7 @@ metadata:
   name: notification-service
   namespace: shopstream
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: notification-service
@@ -54,3 +54,4 @@ spec:
   ports:
     - port: 3008
       targetPort: 3008
+
