@@ -33,3 +33,8 @@ incoming GitHub events. Received events can be listed at `GET /webhooks/events`.
 
 The api-gateway uses port 8080 locally, so run Jenkins on port 8081 (jenkins --httpPort=8081).
 
+
+## Ports
+
+The api-gateway uses port 8080 locally, so run Jenkins on port 8081 (jenkins --httpPort=8081).
+
