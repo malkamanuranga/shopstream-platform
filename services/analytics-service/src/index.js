@@ -55,7 +55,11 @@ app.get("/stats", (req, res) => {
   res.json({ totalEvents: events.length, byType });
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`analytics-service listening on port ${PORT}`);
 });
 
+process.on("SIGTERM", () => {
+  console.log("SIGTERM received, shutting down");
+  server.close(() => process.exit(0));
+});

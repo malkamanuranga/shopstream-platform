@@ -54,7 +54,11 @@ app.put("/inventory/:productId", (req, res) => {
   res.json(stock[productId]);
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`inventory-service listening on port ${PORT}`);
 });
 
+process.on("SIGTERM", () => {
+  console.log("SIGTERM received, shutting down");
+  server.close(() => process.exit(0));
+});

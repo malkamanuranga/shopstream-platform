@@ -48,7 +48,11 @@ Object.entries(routes).forEach(([path, target]) => {
   );
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`api-gateway listening on port ${PORT}`);
 });
 
+process.on("SIGTERM", () => {
+  console.log("SIGTERM received, shutting down");
+  server.close(() => process.exit(0));
+});

@@ -64,7 +64,11 @@ app.get("/webhooks/events", (req, res) => {
   res.json(webhookEvents);
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`notification-service listening on port ${PORT}`);
 });
 
+process.on("SIGTERM", () => {
+  console.log("SIGTERM received, shutting down");
+  server.close(() => process.exit(0));
+});

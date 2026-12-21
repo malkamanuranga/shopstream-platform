@@ -50,6 +50,11 @@ app.delete("/carts/:userId", (req, res) => {
   res.json({ message: "cart cleared" });
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`cart-service listening on port ${PORT}`);
+});
+
+process.on("SIGTERM", () => {
+  console.log("SIGTERM received, shutting down");
+  server.close(() => process.exit(0));
 });

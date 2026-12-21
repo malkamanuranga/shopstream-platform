@@ -57,7 +57,11 @@ app.post("/payments", (req, res) => {
   res.status(201).json(payment);
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`payment-service listening on port ${PORT}`);
 });
 
+process.on("SIGTERM", () => {
+  console.log("SIGTERM received, shutting down");
+  server.close(() => process.exit(0));
+});
