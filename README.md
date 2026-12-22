@@ -38,3 +38,7 @@ Node.js, Docker, Kubernetes, Jenkins, Prometheus, Grafana, Terraform, AWS
 - Each service keeps its data in memory, so it runs as a single replica. Persistent databases are on the roadmap.
 - Jenkins builds images and pushes them to Docker Hub. Terraform provisions ECR repositories for the AWS deployment.
 - Jenkins needs a Docker Hub credential with the ID dockerhub-creds.
+
+## Deploying to AWS
+
+Step-by-step instructions for creating and destroying the EKS cluster are in [docs/aws-deployment.md](docs/aws-deployment.md).
