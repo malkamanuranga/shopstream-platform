@@ -39,6 +39,14 @@ spec:
               value: "http://notification-service:3008"
             - name: ANALYTICS_URL
               value: "http://analytics-service:3009"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
           readinessProbe:
             httpGet:
               path: /health
